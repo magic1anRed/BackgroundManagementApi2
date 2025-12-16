@@ -1,6 +1,7 @@
 package cn.magic.backgroundmanagement.service;
 
 import cn.magic.backgroundmanagement.entity.LoginlogEntity;
+import cn.magic.backgroundmanagement.entity.proxy.LoginlogEntityProxy;
 import cn.magic.backgroundmanagement.utils.R;
 import com.easy.query.api.proxy.client.EasyEntityQuery;
 import com.easy.query.core.api.pagination.EasyPageResult;
@@ -17,6 +18,7 @@ public class LoginlogService {
 
     public R list(String address,Long startTime,Long endTime,Integer currentPage,Integer pageSize){
         EasyPageResult<LoginlogEntity> pageResult = easyEntityQuery.queryable(LoginlogEntity.class)
+                .include(LoginlogEntityProxy::user)
                 .where(u -> {
                     u.address().like(address);
                     u.timestamp().gt(startTime);

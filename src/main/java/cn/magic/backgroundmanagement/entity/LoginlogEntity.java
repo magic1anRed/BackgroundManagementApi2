@@ -1,6 +1,8 @@
 package cn.magic.backgroundmanagement.entity;
 
 import cn.magic.backgroundmanagement.entity.proxy.LoginlogEntityProxy;
+import com.easy.query.core.annotation.Navigate;
+import com.easy.query.core.enums.RelationTypeEnum;
 import com.easy.query.core.proxy.ProxyEntityAvailable;
 import lombok.Data;
 import lombok.AllArgsConstructor;
@@ -50,5 +52,6 @@ public class LoginlogEntity implements ProxyEntityAvailable<LoginlogEntity , Log
      */
     private Long timestamp;
 
-
+    @Navigate(value = RelationTypeEnum.ManyToOne, selfProperty = {Fields.userId}, targetProperty = {Fields.id})
+    private UsersEntity user;
 }
