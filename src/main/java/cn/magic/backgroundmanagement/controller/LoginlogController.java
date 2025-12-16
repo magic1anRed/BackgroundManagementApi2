@@ -3,10 +3,7 @@ package cn.magic.backgroundmanagement.controller;
 
 import cn.magic.backgroundmanagement.service.LoginlogService;
 import cn.magic.backgroundmanagement.utils.R;
-import org.noear.solon.annotation.Controller;
-import org.noear.solon.annotation.Get;
-import org.noear.solon.annotation.Inject;
-import org.noear.solon.annotation.Mapping;
+import org.noear.solon.annotation.*;
 
 @Controller
 @Mapping("/system/Loginlog")
@@ -21,4 +18,15 @@ public class LoginlogController {
         return loginlogService.list(address,startTime,endTime,currentPage,pageSize);
     }
 
+    @Delete
+    @Mapping("/delete")
+    public R delete(Integer id) {
+        return loginlogService.delete(id);
+    }
+
+    @Delete
+    @Mapping("/deleteAll")
+    public R deleteAll() {
+        return loginlogService.deleteAll();
+    }
 }

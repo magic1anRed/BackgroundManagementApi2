@@ -27,4 +27,19 @@ public class LoginlogService {
         return R.ok("查询登录日志成功",pageResult);
     }
 
+    public R delete(Integer id){
+        easyEntityQuery.deletable(LoginlogEntity.class)
+                .where(u -> u.id().eq(id))
+                .allowDeleteStatement(true)
+                .executeRows();
+        return R.ok("删除登录日志成功");
+    }
+
+    public R deleteAll(){
+        easyEntityQuery.deletable(LoginlogEntity.class)
+                .where(o -> o.isNotNull(true))
+                .allowDeleteStatement(true)
+                .executeRows();
+        return R.ok("删除所有登录日志成功");
+    }
 }
